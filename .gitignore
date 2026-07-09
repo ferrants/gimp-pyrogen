@@ -1,0 +1,6 @@
+# Remembered dialog inputs, written at runtime next to the plugin
+settings.json
+
+# Python cache
+__pycache__/
+*.pyc
