@@ -42,7 +42,7 @@ plugin works with zero dependency setup, including on Flatpak (which has `networ
 ## Install
 
 ```bash
-git clone <your-remote-url> ~/code/gimp-pyrogen
+git clone https://github.com/ferrants/gimp-pyrogen ~/code/gimp-pyrogen
 cd ~/code/gimp-pyrogen
 ./install.sh            # symlinks the plugin into your GIMP plug-ins dir
 ```
