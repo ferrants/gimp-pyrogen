@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install the AI Image Gen (nano-gimp) plugin into your GIMP plug-ins directory.
+# Install the AI Image Gen (gimp-pyrogen) plugin into your GIMP plug-ins directory.
 #
 #   ./install.sh                         # symlink into the newest ~/.config/GIMP/3.*
 #   ./install.sh --copy                  # copy instead of symlink
@@ -8,7 +8,7 @@
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PLUGIN_NAME="nano-gimp"          # must match nano-gimp.py's basename
+PLUGIN_NAME="gimp-pyrogen"          # must match gimp-pyrogen.py's basename
 MODE="symlink"
 CONFIG_DIR=""
 

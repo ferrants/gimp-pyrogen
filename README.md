@@ -5,7 +5,7 @@ directly inside GIMP. Results drop in as a **new layer**, optionally using your 
 **selection, layer, or the whole image** as context.
 
 > Menu: **Filters → AI → AI Image Gen…**
-> (The plugin folder/procedure keep the internal name `nano-gimp`.)
+> (The plugin folder/procedure keep the internal name `gimp-pyrogen`.)
 
 ## Features
 
@@ -40,8 +40,8 @@ plugin works with zero dependency setup, including on Flatpak (which has `networ
 ## Install
 
 ```bash
-git clone <your-remote-url> ~/code/nano-gimp
-cd ~/code/nano-gimp
+git clone <your-remote-url> ~/code/gimp-pyrogen
+cd ~/code/gimp-pyrogen
 ./install.sh            # symlinks the plugin into your GIMP plug-ins dir
 ```
 
@@ -57,15 +57,15 @@ GIMP restart — handy for development.
 
 ### Manual install
 
-Copy this folder to `<GIMP config>/plug-ins/nano-gimp/`, make the script executable, and
+Copy this folder to `<GIMP config>/plug-ins/gimp-pyrogen/`, make the script executable, and
 restart GIMP:
 
 ```bash
-cp -r ~/code/nano-gimp ~/.config/GIMP/3.2/plug-ins/nano-gimp
-chmod +x ~/.config/GIMP/3.2/plug-ins/nano-gimp/nano-gimp.py
+cp -r ~/code/gimp-pyrogen ~/.config/GIMP/3.2/plug-ins/gimp-pyrogen
+chmod +x ~/.config/GIMP/3.2/plug-ins/gimp-pyrogen/gimp-pyrogen.py
 ```
 
-(The folder name **must** match the `.py` filename: `nano-gimp/nano-gimp.py`.)
+(The folder name **must** match the `.py` filename: `gimp-pyrogen/gimp-pyrogen.py`.)
 
 ## Credentials setup
 
@@ -104,7 +104,7 @@ You only need the key(s) for the provider(s) you use. The key is never printed o
 ## Uninstall
 
 ```bash
-rm ~/.config/GIMP/3.2/plug-ins/nano-gimp    # symlink, or -rf for a copy
+rm ~/.config/GIMP/3.2/plug-ins/gimp-pyrogen    # symlink, or -rf for a copy
 ```
 
 ## Credits & license

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Nano Banana for GIMP 3.0
+gimp-pyrogen — AI image generation for GIMP 3.0
 ========================
 Generate and edit images with Google Gemini ("Nano Banana") or OpenAI GPT Image,
 straight from GIMP, dropping the result in as a new layer.
@@ -138,7 +138,7 @@ def _send(req) -> dict:
 
 def _multipart(fields: dict, files: list):
     """Encode multipart/form-data. files: [(name, filename, mime, bytes), ...]."""
-    boundary = f"----nanogimp{os.getpid()}z{len(files)}boundary"
+    boundary = f"----gimppyrogen{os.getpid()}z{len(files)}boundary"
     b = bytearray()
     for key, val in fields.items():
         b += f"--{boundary}\r\n".encode()
@@ -336,7 +336,7 @@ def bytes_to_layer(image, image_bytes, name, box, fill):
 RESP_CANCEL, RESP_GENERATE = 1, 2
 
 
-class NanoDialog:
+class PyrogenDialog:
     def __init__(self, image):
         self.image = image
         self.reference_paths = []
@@ -349,8 +349,8 @@ class NanoDialog:
 
     # -- construction ------------------------------------------------------- #
     def _build(self):
-        GimpUi.init("nano-gimp")
-        self.dialog = GimpUi.Dialog(title="AI Image Gen", role="nano-gimp",
+        GimpUi.init("gimp-pyrogen")
+        self.dialog = GimpUi.Dialog(title="AI Image Gen", role="gimp-pyrogen",
                                     use_header_bar=True)
         self.dialog.set_default_size(500, -1)
         self.cancel_btn = self.dialog.add_button("_Cancel", RESP_CANCEL)
@@ -663,16 +663,16 @@ class NanoDialog:
 def run(procedure, run_mode, image, drawables, config, run_data):
     if run_mode != Gimp.RunMode.INTERACTIVE:
         return procedure.new_return_values(Gimp.PDBStatusType.CALLING_ERROR, GLib.Error())
-    NanoDialog(image).run()
+    PyrogenDialog(image).run()
     return procedure.new_return_values(Gimp.PDBStatusType.SUCCESS, GLib.Error())
 
 
-class NanoGimp(Gimp.PlugIn):
+class PyrogenPlugin(Gimp.PlugIn):
     def do_set_i18n(self, procname):
         return False
 
     def do_query_procedures(self):
-        return ["nano-gimp-generate"]
+        return ["gimp-pyrogen-generate"]
 
     def do_create_procedure(self, name):
         procedure = Gimp.ImageProcedure.new(
@@ -694,4 +694,4 @@ class NanoGimp(Gimp.PlugIn):
         return procedure
 
 
-Gimp.main(NanoGimp.__gtype__, sys.argv)
+Gimp.main(PyrogenPlugin.__gtype__, sys.argv)
