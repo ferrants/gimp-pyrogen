@@ -7,6 +7,8 @@ directly inside GIMP. Results drop in as a **new layer**, optionally using your 
 > Menu: **Filters → AI → AI Image Gen…**
 > (The plugin folder/procedure keep the internal name `gimp-pyrogen`.)
 
+![The AI Image Gen dialog in GIMP](img/dialog.png)
+
 ## Features
 
 - **Two providers, direct APIs** — Google Gemini (`gemini-3-pro-image-preview`,
